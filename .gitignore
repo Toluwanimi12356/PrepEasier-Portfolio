@@ -1,0 +1,55 @@
+# Dependencies
+# Only the reviewed synthetic bank belongs in this public edition.
+seed/questions/*
+!seed/questions/DLD211.json
+seed/courseNotes/
+*.pem
+*.key
+*service-account*.json
+*serviceAccount*.json
+node_modules/
+functions/node_modules/
+
+# Next.js and generated output
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+functions/lib/
+
+# Environment files (examples remain versioned)
+.env
+.env.*
+!.env.example
+!.env.local.example
+!functions/.env.example
+
+# Local deployment and emulator state
+.vercel/
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+backups/
+tmp_*/
+
+# Python tooling used outside the application
+.venv/
+__pycache__/
+*.py[cod]
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        firestore.get(/databases/(default)/documents/profiles/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    match /course-notes/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && (
+          request.resource.contentType.matches("application/pdf.*") ||
+          request.resource.name.matches(".*\\.pdf")
+        )
+        && request.resource.size < 25 * 1024 * 1024;
+      allow delete: if isAdmin();
+    }
+  }
+}

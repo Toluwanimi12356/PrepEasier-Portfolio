@@ -1,0 +1,143 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid);
+      allow update: if isOwner(uid) || isAdmin();
+      allow delete: if false;
+    }
+
+    match /profiles/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid)
+        && request.resource.data.isAdmin == false;
+      allow update: if isAdmin()
+        || (
+          isOwner(uid)
+          && request.resource.data.isAdmin == resource.data.isAdmin
+        );
+      allow delete: if false;
+    }
+
+    match /usernames/{usernameLower} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /questions/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /courseNotes/{noteId} {
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.isActive == true);
+      allow create, update: if isAdmin()
+        && request.resource.data.courseId is string
+        && request.resource.data.lectureNumber is number
+        && request.resource.data.title is string
+        && request.resource.data.fileName is string
+        && request.resource.data.fileUrl is string
+        && request.resource.data.mimeType == "application/pdf"
+        && request.resource.data.downloadEnabled is bool
+        && request.resource.data.isActive is bool;
+      allow delete: if isAdmin();
+    }
+
+    match /attempts/{attemptId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /attemptAnswers/{answerId} {
+      allow read: if isSignedIn()
+        && get(/databases/$(database)/documents/attempts/$(resource.data.attemptId)).data.userId == request.auth.uid;
+      allow create: if isSignedIn()
+        && get(/databases/$(database)/documents/attempts/$(request.resource.data.attemptId)).data.userId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /leaderboards/{courseId}/entries/{uid} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /leaderboardsExam/{courseId}/entries/{uid} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /battleRooms/{roomId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.hostId == request.auth.uid
+        && request.resource.data.status == "waiting";
+      allow update: if isSignedIn()
+        && resource.data.hostId == request.auth.uid;
+      allow delete: if false;
+
+      match /participants/{uid} {
+        allow read: if isSignedIn();
+        allow create: if isSignedIn()
+          && request.auth.uid == uid
+          && request.resource.data.uid == request.auth.uid;
+        allow update: if isSignedIn()
+          && request.auth.uid == uid
+          && request.resource.data.uid == request.auth.uid;
+        allow delete: if false;
+      }
+
+      match /chat/{messageId} {
+        allow read: if isSignedIn();
+        allow create: if isSignedIn()
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.username is string
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500;
+        allow update, delete: if false;
+      }
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if isAdmin();
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.username is string
+        && request.resource.data.username.size() > 0
+        && request.resource.data.username.size() <= 40
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 10
+        && request.resource.data.message.size() <= 500
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5;
+      allow update, delete: if false;
+    }
+
+    match /rateLimits/{docId} {
+      allow read, write: if false;
+    }
+  }
+}

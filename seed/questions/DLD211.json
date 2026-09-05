@@ -1,0 +1,182 @@
+[
+  {
+    "type": "mcq",
+    "prompt": "Synthetic demonstration 1: A practice session contains 2 questions in each of 2 sections. How many questions are there in total?",
+    "options": [
+      "4",
+      "3",
+      "6",
+      "2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the number of questions per section by two. This is fictional sample content, not course material."
+  },
+  {
+    "type": "mcq",
+    "prompt": "Synthetic demonstration 2: A practice session contains 3 questions in each of 2 sections. How many questions are there in total?",
+    "options": [
+      "6",
+      "4",
+      "9",
+      "3"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the number of questions per section by two. This is fictional sample content, not course material."
+  },
+  {
+    "type": "mcq",
+    "prompt": "Synthetic demonstration 3: A practice session contains 4 questions in each of 2 sections. How many questions are there in total?",
+    "options": [
+      "8",
+      "5",
+      "12",
+      "4"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the number of questions per section by two. This is fictional sample content, not course material."
+  },
+  {
+    "type": "mcq",
+    "prompt": "Synthetic demonstration 4: A practice session contains 5 questions in each of 2 sections. How many questions are there in total?",
+    "options": [
+      "10",
+      "6",
+      "15",
+      "5"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the number of questions per section by two. This is fictional sample content, not course material."
+  },
+  {
+    "type": "mcq",
+    "prompt": "Synthetic demonstration 5: A practice session contains 6 questions in each of 2 sections. How many questions are there in total?",
+    "options": [
+      "12",
+      "7",
+      "18",
+      "6"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the number of questions per section by two. This is fictional sample content, not course material."
+  },
+  {
+    "type": "mcq",
+    "prompt": "Synthetic demonstration 6: A practice session contains 7 questions in each of 2 sections. How many questions are there in total?",
+    "options": [
+      "14",
+      "8",
+      "21",
+      "7"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the number of questions per section by two. This is fictional sample content, not course material."
+  },
+  {
+    "type": "mcq",
+    "prompt": "Synthetic demonstration 7: A practice session contains 8 questions in each of 2 sections. How many questions are there in total?",
+    "options": [
+      "16",
+      "9",
+      "24",
+      "8"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the number of questions per section by two. This is fictional sample content, not course material."
+  },
+  {
+    "type": "mcq",
+    "prompt": "Synthetic demonstration 8: A practice session contains 9 questions in each of 2 sections. How many questions are there in total?",
+    "options": [
+      "18",
+      "10",
+      "27",
+      "9"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the number of questions per section by two. This is fictional sample content, not course material."
+  },
+  {
+    "type": "mcq",
+    "prompt": "Synthetic demonstration 9: A practice session contains 10 questions in each of 2 sections. How many questions are there in total?",
+    "options": [
+      "20",
+      "11",
+      "30",
+      "10"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the number of questions per section by two. This is fictional sample content, not course material."
+  },
+  {
+    "type": "mcq",
+    "prompt": "Synthetic demonstration 10: A practice session contains 11 questions in each of 2 sections. How many questions are there in total?",
+    "options": [
+      "22",
+      "12",
+      "33",
+      "11"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the number of questions per section by two. This is fictional sample content, not course material."
+  },
+  {
+    "type": "mcq",
+    "prompt": "Synthetic demonstration 11: A practice session contains 12 questions in each of 2 sections. How many questions are there in total?",
+    "options": [
+      "24",
+      "13",
+      "36",
+      "12"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the number of questions per section by two. This is fictional sample content, not course material."
+  },
+  {
+    "type": "mcq",
+    "prompt": "Synthetic demonstration 12: A practice session contains 13 questions in each of 2 sections. How many questions are there in total?",
+    "options": [
+      "26",
+      "14",
+      "39",
+      "13"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the number of questions per section by two. This is fictional sample content, not course material."
+  },
+  {
+    "type": "mcq",
+    "prompt": "Synthetic demonstration 13: A practice session contains 14 questions in each of 2 sections. How many questions are there in total?",
+    "options": [
+      "28",
+      "15",
+      "42",
+      "14"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the number of questions per section by two. This is fictional sample content, not course material."
+  },
+  {
+    "type": "mcq",
+    "prompt": "Synthetic demonstration 14: A practice session contains 15 questions in each of 2 sections. How many questions are there in total?",
+    "options": [
+      "30",
+      "16",
+      "45",
+      "15"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the number of questions per section by two. This is fictional sample content, not course material."
+  },
+  {
+    "type": "mcq",
+    "prompt": "Synthetic demonstration 15: A practice session contains 16 questions in each of 2 sections. How many questions are there in total?",
+    "options": [
+      "32",
+      "17",
+      "48",
+      "16"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the number of questions per section by two. This is fictional sample content, not course material."
+  }
+]

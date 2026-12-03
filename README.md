@@ -1,200 +1,106 @@
+![PrepEasier engineering case study](docs/assets/banner.svg)
+
 # PrepEasier
 
-**Full-stack EdTech platform for structured university assessment preparation.**
+**An education product built from learning workflow to verified paid access.**
 
-[View the live production application](https://www.prepeasier.com)
+PrepEasier brings course discovery, signed-in study material, timed assessment practice, answer review, and learning history into a responsive university study workspace. Its recent monetization uses **Korapay hosted checkout** with trusted server verification and assessment-access decisions.
 
-This is the public portfolio edition of PrepEasier. It contains application source and synthetic sample questions, without production question banks, student records, credentials, or the production repository's Git history. Use your own development Firebase project to run it.
+[Payment engineering case study](docs/monetization-case-study.md) · [Run the original reliability lab](payment-lab/README.md) · [Developer portfolio](https://toluwanimi-sowunmi.vercel.app/)
 
-PrepEasier helps Covenant University students prepare for TMC and DLD assessments through course-specific question banks, randomized timed quizzes, detailed answer review, study notes, progress history, and competitive leaderboards.
+**Role:** Toluwanimi Sowunmi — product interface design and full-stack engineering. The public source here is an earlier synthetic-data edition. The current private product is described through sanitized documentation and interface captures; its source and payment implementation are not copied into this repository.
 
-## Engineering at a glance
+### A connected learning experience
 
-- Built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS**.
-- Uses **Firebase Authentication** with protected routes, onboarding, and role-based administrator workflows.
-- Persists application data in **Cloud Firestore** and PDF course material in **Firebase Storage**.
-- Delivers randomized question sets through an authenticated **Next.js server route** backed by the Firestore REST API.
-- Runs trusted leaderboard, email, rate-limiting, and scheduled workflows with **Firebase Cloud Functions**.
-- Protects backend resources with **Firebase Security Rules** and supports **Firebase App Check**.
-- Uses a real-time Firestore subscription to keep the authenticated student profile synchronized across the application.
-- Deploys the web application to production with **Vercel** and validates changes through **GitHub Actions**.
+Students authenticate, complete a learning profile, find relevant courses, read published notes, practise timed questions, and review their answers. Paid assessment access is a distinct product workflow: server-verified payment outcomes connect to the correct learner and eligible practice scope. A browser redirect cannot activate access.
 
-## Technology stack
+- Email/password and Google sign-in, verification and recovery workflows.
+- Academic onboarding and protected, role-aware navigation.
+- Course-specific practice, timed quizzes, scoring, answer review, and attempt history.
+- Signed-in notes and PDF learning material, with administrative content workflows.
+- Responsive interfaces with loading, empty, recovery, and error states.
+- Trusted payment verification, ownership checks, repeated-event handling, and reconciliation in the reviewed private implementation.
 
-| Layer | Technologies |
-| --- | --- |
-| Frontend | Next.js 16 App Router, React 19, TypeScript, Tailwind CSS |
-| Identity and data | Firebase Authentication, Cloud Firestore, Firebase Storage |
-| Backend | Next.js route handlers, Firebase Cloud Functions, Firebase Admin SDK, Resend |
-| Security | Firebase App Check, Firestore Rules, Storage Rules, server-side rate limiting |
-| Operations | Vercel, Vercel Analytics, GitHub Actions, ESLint |
+### Actual interface, fictional data
 
-## Overview
+These are current product components rendered in an isolated local harness. The learner, questions, course, and services are fictional; the payment amount label is redacted. No live backend, checkout, or provider request was used. The private fixture source and compiled bundles are excluded from this repository.
 
-PrepEasier brings lecture material, question banks, and practice workflows into one responsive application. Students create an account, complete academic onboarding, choose a supported course, take randomized assessments, review their answers, and track results over time.
+![Actual practice workspace using original synthetic questions](docs/screenshots/practice-desktop.png)
 
-Firebase Authentication manages identity. Firestore persists profiles, questions, attempts, answer reviews, notes metadata, feedback, and rankings. Firebase Cloud Functions handle trusted workflows such as leaderboard updates, scheduled cleanup, and email notifications.
+<details><summary>Mobile practice workspace</summary>
 
-## Key features
+<img src="docs/screenshots/practice-mobile.png" alt="Actual mobile practice component with fictional questions" width="390" />
 
-- Email/password and Google authentication, email verification, and password reset
-- Protected routes with profile onboarding and role-aware admin navigation
-- Course-specific TMC and DLD question banks with multiple assessment formats
-- Randomized timed quizzes, automatic scoring, and detailed answer review
-- Persistent attempt history, dashboard summaries, and per-course leaderboards
-- PDF study notes with administrator-managed uploads
-- Admin tools for questions, notes, and feedback review
-- Responsive light/dark interface with loading and error states
-- Firebase App Check support, security rules, rate limiting, and production headers
-- Vercel Analytics
+</details>
 
-## Architecture
-
-```text
-Browser / Next.js UI
-        |
-        +--> Firebase Authentication --> protected application routes
-        +--> Cloud Firestore ---------> profiles, questions, attempts, notes,
-        |                              feedback and rankings
-        +--> Firebase Storage --------> PDF course notes
-        +--> Cloud Functions ---------> trusted mutations, email, scheduled jobs,
-                                       rate limiting, and leaderboard updates
-```
-
-The browser uses Firebase client SDKs for authenticated, rules-protected operations. A Next.js route handler provides authenticated randomized question delivery. Privileged and event-driven workflows run in Cloud Functions with the Firebase Admin SDK. See [the architecture guide](docs/architecture.md).
-
-## Project structure
-
-```text
-PrepEasier/
-|-- app/                    # App Router pages and route handlers
-|-- components/             # Shared layout, navigation, and UI
-|-- context/                # Authentication, profile, and theme providers
-|-- functions/              # Firebase Cloud Functions project
-|-- lib/                    # Firebase clients and domain utilities
-|-- public/                 # Public icons and brand assets
-|-- scripts/                # Import, reporting, and maintenance tools
-|-- seed/                   # Question and note seed data
-|-- src/data/               # University course catalogue
-|-- docs/                   # Architecture and setup documentation
-|-- firebase.json           # Firebase service configuration
-|-- firestore.rules         # Firestore authorization rules
-|-- storage.rules           # Storage authorization rules
-`-- package.json
-```
-
-## Authentication and authorization
-
-Firebase Authentication supports email/password and Google sign-in. Shared React contexts expose the session and profile. Protected pages redirect unauthenticated visitors, while Firestore and Storage rules enforce access independently of the UI. Administrator capabilities come from the authenticated profile and are verified by backend rules or callable functions.
-
-## Database
-
-The active application uses Firestore entities including `profiles`, `usernames`, `questions`, `attempts`, `attemptAnswers`, `courseNotes`, `reviews`, and `leaderboards`. Leaderboard entries are stored in course-specific subcollections. Rules restrict personal data to its owner and content management to administrators.
-
-## Application flow
-
-```text
-Sign up / sign in -> Complete profile -> Choose course and practice mode
--> Complete timed assessment -> Store score and review
--> View history, progress, and leaderboard position
-```
-
-## Local installation
-
-Requirements: Node.js 22 and npm.
-
-```bash
-git clone https://github.com/Toluwanimi12356/PrepEasier-Portfolio.git
-cd PrepEasier-Portfolio
-npm install
-copy .env.example .env.local
-npm --prefix functions install
-copy functions\.env.example functions\.env
-npm run dev
-```
-
-Open `http://localhost:3000`. Use `cp` instead of `copy` on macOS or Linux. Detailed Firebase setup is in [docs/setup.md](docs/setup.md).
-
-## Environment variables
-
-The root app uses `NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_ALLOWED_EMAIL_DOMAIN`, the six standard `NEXT_PUBLIC_FIREBASE_*` web configuration fields, and optional App Check site-key/debug-token fields. Maintenance scripts additionally use `FIREBASE_IMPORT_EMAIL` and `FIREBASE_IMPORT_PASSWORD`.
-
-Cloud Functions use `APP_URL`, `AUTH_ACTION_URL`, `RESEND_FROM`, `EXAM_START_DATE`, and `EXAM_END_DATE`. Copy the example files and keep actual values outside source control.
-
-## Available scripts
-
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start Next.js locally |
-| `npm run build` | Create a production build |
-| `npm run start` | Serve the production build |
-| `npm run lint` | Run ESLint |
-| `npm run typecheck` | Run TypeScript without emitting files |
-| `npm run import:questions -- --course=COURSE_ID` | Validate and import questions |
-| `npm run backfill:leaderboards` | Recompute rankings from attempts |
-| `npm run harden:distractors` | Audit stored MCQ distractors |
-| `npm --prefix functions run build` | Compile Cloud Functions |
-
-Operational scripts can alter production data. Review arguments and use a least-privileged maintenance account.
-
-## Screenshots
-
-No screenshots are currently committed. Add current production captures using the filenames below; image links will be added only after the files exist.
-
-| View | Expected file | Status |
-| --- | --- | --- |
-| Landing page | `docs/screenshots/landing-page.png` | Missing |
-| Student dashboard | `docs/screenshots/dashboard.png` | Missing |
-| Quiz interface | `docs/screenshots/quiz.png` | Missing |
-| Leaderboard | `docs/screenshots/leaderboard.png` | Missing |
-
-A Real-Time Quiz Battle screenshot is intentionally excluded because Battle Room is not an active PrepEasier feature.
-
-## Engineering highlights
-
-- Separates UI, application contexts, domain utilities, route handlers, and serverless workflows.
-- Enforces authorization through Firebase rules as well as client route guards.
-- Supports multiple question schemas, randomized delivery, timing, answer persistence, and rankings.
-- Uses backend triggers and callable functions for trusted application workflows.
-- Includes App Check integration, security headers, responsive states, and maintenance tooling.
-
-## Engineering decisions
-
-- Firebase supplies managed identity, real-time state, persistence, storage, and event-driven functions.
-- An authenticated Next.js route serves randomized question sets. Current Firestore rules also permit authenticated question reads; answer keys are not confidential to signed-in users.
-- Backend functions materialize rankings from completed attempts. Scores are currently calculated by the client; server-side grading and stricter attempt validation are future integrity improvements.
-- Administrative scripts remain separate from runtime code and require explicit local credentials.
-
-## Future improvements
-
-- Add unit and integration coverage for scoring and question normalization.
-- Add Firebase Emulator Suite tests for Firestore and Storage rules.
-- Evaluate server-verifiable session middleware for sensitive routes.
-- Add structured production error monitoring and performance budgets.
-- Replace maintenance-user passwords with short-lived administrative credentials.
-
-## Author
-
-**Toluwanimi Sowunmi**  
-Full Stack Developer
-
-- [GitHub](https://github.com/Toluwanimi12356)
-- [PrepEasier](https://www.prepeasier.com)
-
-## License
-
-No open-source license is currently granted. Public visibility would allow source viewing, but would not automatically permit reuse, modification, or redistribution.
-
-## System overview
+### Architecture
 
 ```mermaid
 flowchart LR
-  Student[Student interface] --> Auth[Firebase Authentication]
-  Student --> Web[Next.js server routes]
-  Web --> DB[Firestore]
-  Student --> Trusted[Cloud Functions]
-  Trusted --> DB
-  Student --> Notes[Firebase Storage]
+  Learner[Student interface] --> Web[Next.js and React]
+  Web --> Auth[Firebase Authentication]
+  Web --> Learning[Trusted learning services]
+  Learning --> Data[Firestore]
+  Learning --> Notes[Protected PDF delivery]
+  Notes --> Storage[Firebase Storage]
+  Web --> Checkout[Trusted checkout service]
+  Checkout --> Kora[Korapay hosted checkout]
+  Kora --> Verification[Server verification and reconciliation]
+  Verification --> Access[Assessment access decision]
+  Access --> Learning
 ```
 
-The public edition is a separate demonstration snapshot. Current production features may differ. See [architecture](docs/architecture.md) and [public edition boundaries](docs/public-edition.md) before adapting it. Production records and question banks are excluded from this portfolio workflow.
+| Area | Reviewed implementation |
+| --- | --- |
+| Web | Next.js App Router, React, TypeScript, responsive Tailwind/CSS interfaces |
+| Identity | Firebase Authentication, profile onboarding, role-aware workflows |
+| Backend | Trusted Cloud Functions and server routes, typed validation and domain logic |
+| Data and media | Firestore, Firebase Storage, protected learning-material delivery |
+| Payments | Server-only Korapay integration, verification, transaction-coordinated access and recovery |
+| Quality | Pure domain tests, Firebase emulator tests, browser checks, isolated release validation |
+
+### Engineering decisions
+
+**Separate content from presentation.** Typed learning contracts and server-owned answer/scoring logic let the interface explain progress without becoming the authority for results or access.
+
+**Preserve useful recovery states.** Pending payments, interrupted sessions, unavailable material, and saved quiz state are meaningful product states. They require explicit next actions rather than generic success messages.
+
+**Protect the boundary between payment and access.** Provider evidence must be checked independently. Ownership, purchase scope, repeated notifications, and concurrent transitions belong on the server.
+
+**Keep the public edition honest.** This source snapshot remains separate from the current private product. The original lab illustrates reliability principles with an injected fake provider; it is not a drop-in production adapter.
+
+### Product milestones, with evidence levels
+
+| Milestone | Evidence |
+| --- | --- |
+| University study and assessment workflows | Confirmed by code review and public edition. |
+| Korapay monetization implementation | Confirmed by private server/domain/test source review. |
+| Public checkout rollout, 27 November 2026 | Recorded historical rollout and read-back evidence. |
+| Successful live purchase | Owner-confirmed historical acceptance; financial records were not inspected for this case study. |
+| Subsequent payment-readiness checks | Historical 28 November report records mixed application unit/emulator verification; see the case study for scope and limits. |
+| Executable public reliability example | Twelve new tests cover ownership, response loss, concurrent initialization, delayed confirmation, forged signals, and duplicate activation attempts. |
+
+No revenue, conversion, active-user, transaction-volume, or uptime claim is made. This task did not charge a customer or certify current provider availability.
+
+### Run the public work
+
+The reliability lab needs only Node.js 22+:
+
+```sh
+node --test payment-lab/coordinator.test.mjs
+node payment-lab/demo.mjs
+```
+
+For the existing synthetic-data application, follow [setup](docs/setup.md), [public-edition boundaries](docs/public-edition.md), and the [preserved application README](docs/public-edition-setup.md). Use an independently configured development Firebase project. Never configure this public checkout as the production application or copy live environment files into it. The lab itself requires no environment values or external connection.
+
+### Explore the source
+
+- `app/`: public-edition routes and server boundaries.
+- `components/`, `context/`, `lib/`: public-edition interface, session state and adapters.
+- `functions/`: earlier public-edition backend, separate from current private payment code.
+- `payment-lab/`: original, tested fake-provider demonstration.
+- `docs/`: architecture, setup, sanitized case study, and synthetic captures.
+
+### Privacy and rights
+
+No production credentials, student records, question banks, financial records, signed content URLs, merchant identifiers, private callback endpoints, or current proprietary source are included in this update. Synthetic questions are original software-engineering examples. Third-party dependencies retain their own licenses; this case study grants no rights to the private product or its protected learning material.

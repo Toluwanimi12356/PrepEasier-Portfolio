@@ -184,3 +184,17 @@ Full Stack Developer
 ## License
 
 No open-source license is currently granted. Public visibility would allow source viewing, but would not automatically permit reuse, modification, or redistribution.
+
+## System overview
+
+```mermaid
+flowchart LR
+  Student[Student interface] --> Auth[Firebase Authentication]
+  Student --> Web[Next.js server routes]
+  Web --> DB[Firestore]
+  Student --> Trusted[Cloud Functions]
+  Trusted --> DB
+  Student --> Notes[Firebase Storage]
+```
+
+The public edition is a separate demonstration snapshot. Current production features may differ. See [architecture](docs/architecture.md) and [public edition boundaries](docs/public-edition.md) before adapting it. Production records and question banks are excluded from this portfolio workflow.
